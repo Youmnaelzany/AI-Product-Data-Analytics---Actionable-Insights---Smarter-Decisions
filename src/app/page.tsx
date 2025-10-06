@@ -1,103 +1,147 @@
 import Image from "next/image";
+import Link from "next/link";
+
+import { FaInstagram, FaSquareFacebook, FaXTwitter } from "react-icons/fa6";
+
+import { Button } from "@/components/ui/button";
+
+const pros = [
+  {
+    id: 1,
+    title: "  Actionable insights",
+    paragraph:
+      "Optimize your products, improve customer satisfaction and stay ahead of the competition with our product data analytics.",
+  },
+  {
+    id: 2,
+    title: "Data-driven decisions",
+    paragraph:
+      "Make data-driven decisions with our product data analytics. Our AI-generated reports help you unlock insights hidden in your product data.",
+  },
+  {
+    id: 3,
+    title: "Always affordable",
+    paragraph:
+      "Always affordable pricing that scales with your business. Get top-quality product data analytics services without hidden costs or unexpected fees.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <>
+      <header className="flex w-full items-center justify-between bg-[#24053E] px-5 pt-8 md:px-11 lg:px-20 lg:pt-14">
+        <Image src="/logo-light.svg" alt="Logo" width={97} height={26} />
+        <Link
+          href="/"
+          className="cursor-pointer font-[manrope] text-lg leading-[180%] font-bold tracking-normal text-white underline decoration-[#44FFA1] decoration-3 transition-colors duration-300 ease-in-out hover:text-[#44FFA1]"
+        >
+          Apply for access
+        </Link>
+      </header>
+      <main className="text-white">
+        <section className="relative flex flex-col items-center bg-[#24053E] px-5 pt-14 text-white md:px-11 lg:px-20">
+          <div className="flex flex-col items-center justify-center gap-10 text-center">
+            <h1 className="max-w-xl font-[fraunces] text-5xl leading-[100%] tracking-normal text-white md:text-6xl lg:max-w-2xl lg:text-[5rem]">
+              Data{" "}
+              <span className="underline decoration-[#44FFA1]">tailored</span>{" "}
+              to your needs.
+            </h1>
+            <Button
+              type="button"
+              asChild
+              size={"lg"}
+              className="cursor-pointer rounded-none"
+            >
+              <Link href="/">Learn more</Link>
+            </Button>
+          </div>
+          <Image
+            src="/image-hero.webp"
+            alt="Logo"
+            width={320.02}
+            height={184}
+            className="relative -bottom-24 z-50 md:-bottom-32 md:h-[296px] md:w-[514.81px] lg:h-[441px] lg:w-[767px]"
+          />
+          <Image
+            src="/bg-pattern-1.svg"
+            alt="pattern"
+            width={341}
+            height={317}
+            className="absolute top-40 -left-16 hidden md:block"
+          />
+          <Image
+            src="/bg-pattern-2.svg"
+            alt="pattern"
+            width={174}
+            height={181}
+            className="absolute top-72 -right-11 hidden md:block"
+          />
+          {/* ✅ Upside-down Wave */}
+          <div className="absolute -bottom-24 left-0 w-full rotate-180 overflow-hidden leading-[0]">
+            <svg
+              className="relative block h-[100px] w-full"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 1440 320"
+              preserveAspectRatio="none"
+            >
+              <path
+                fill="#24053E"
+                d="M0,224L60,202.7C120,181,240,139,360,117.3C480,96,600,96,720,117.3C840,139,960,181,1080,170.7C1200,160,1320,96,1380,64L1440,32V320H0Z"
+              ></path>
+            </svg>
+          </div>
+        </section>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
+        <section className="flex flex-col items-center justify-center md:items-start lg:flex-row lg:items-start lg:justify-between">
+          {pros.map((link) => (
+            <div
+              className="flex flex-col items-center justify-center text-center md:flex-row md:justify-between md:text-left lg:flex-col lg:items-center lg:justify-center lg:text-center"
+              key={link.id}
+            >
+              <h2 className="">{link.id}</h2>
+              <div className="">
+                <h3 className="">{link.title}</h3>
+                <p className="">{link.paragraph}</p>
+              </div>
+            </div>
+          ))}
+        </section>
+
+        <section className="">
+          <Image
+            src="/image-founder.webp"
+            alt="Logo"
+            width={280}
+            height={280}
+            className="lg:h-[477px] lg:w-[477px]"
+          />
+          <div className="bg-[#24053E] text-white">
+            <h2>Be the first to test</h2>
+            <p>
+              Hi, I'm Louis Graham, the founder of the company. Book a demo call
+              with me to become a beta tester for our app and kickstart your
+              company. Apply for access below and I&apos;ll be in touch to
+              schedule a call.
+            </p>
+            <Button
+              type="button"
+              asChild
+              size={"lg"}
+              className="cursor-pointer rounded-none"
+            >
+              <Link href="/">Apply for access</Link>
+            </Button>
+          </div>
+        </section>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      <footer className="flex flex-col items-center justify-center gap-14">
+        <Image src="/logo-dark.svg" alt="Logo" width={97} height={26} />
+        <div className="flex items-center gap-2">
+          <FaSquareFacebook />
+          <FaXTwitter />
+          <FaInstagram />
+        </div>
       </footer>
-    </div>
+    </>
   );
 }
